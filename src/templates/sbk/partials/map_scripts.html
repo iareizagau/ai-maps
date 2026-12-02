@@ -35,10 +35,10 @@
         map = L.map('map', {zoomControl: false, scrollWheelZoom: true}).setView(initialCenter, initialZoom);
         L.control.zoom({ position: 'bottomright' }).addTo(map);
 
-        const lightTiles = L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+        const lightTiles = L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png?key={{ carto_api_key|urlencode }}', {
             attribution: '&copy; OpenStreetMap contributors', subdomains: 'abcd', maxZoom: 20
         });
-        const darkTiles = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+        const darkTiles = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png?key={{ carto_api_key|urlencode }}', {
             attribution: '&copy; OpenStreetMap contributors', subdomains: 'abcd', maxZoom: 20
         });
 

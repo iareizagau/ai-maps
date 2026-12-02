@@ -397,8 +397,8 @@ function _initMainMap() {
     if (window._mubilMap) return window._mubilMap;
     const isDark = document.documentElement.classList.contains('dark');
     const tileUrl = isDark
-      ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
-      : 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
+      ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png?key={{ carto_api_key|urlencode }}'
+      : 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png?key={{ carto_api_key|urlencode }}';
     const map = L.map(el, { zoomControl: true }).setView([43.18, -2.4], 9);
     L.tileLayer(tileUrl, {
       subdomains: 'abcd', maxZoom: 19, attribution: '© OSM · CARTO',

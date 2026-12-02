@@ -1801,8 +1801,8 @@ function commutePlanner() {
 
           const isDark = document.documentElement.classList.contains('dark');
           const tileUrl = isDark
-            ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
-            : 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
+            ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png?key={{ carto_api_key|urlencode }}'
+            : 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png?key={{ carto_api_key|urlencode }}';
 
           L.tileLayer(tileUrl, { attribution: '© OpenStreetMap · CARTO', maxZoom: 19 }).addTo(window.commuteMap);
 
@@ -2482,8 +2482,8 @@ window.mubilChargersMap = function (q) {
   if (el._mubilMap) { try { el._mubilMap.remove(); } catch (e) {} }
   const isDark = document.documentElement.classList.contains('dark');
   const tileUrl = isDark
-    ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
-    : 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
+    ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png?key={{ carto_api_key|urlencode }}'
+    : 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png?key={{ carto_api_key|urlencode }}';
   const map = L.map(el, { zoomControl: true, scrollWheelZoom: false }).setView([chargers[0].latitude, chargers[0].longitude], 12);
   el._mubilMap = map;
   L.tileLayer(tileUrl, { attribution: '© OpenStreetMap · CARTO', maxZoom: 19 }).addTo(map);

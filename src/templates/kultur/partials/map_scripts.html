@@ -390,18 +390,16 @@
     L.control.zoom({ position: "bottomright" }).addTo(map);
 
     const lightTiles = L.tileLayer(
-      "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+      `https://basemaps.cartocdn.com/rastertiles/light_all/{z}/{x}/{y}{r}.png?key={{ carto_api_key|urlencode }}`,
       {
-        attribution: "&copy; OpenStreetMap contributors",
-        subdomains: "abcd",
+        attribution: "&copy; OpenStreetMap contributors &copy; CARTO",
         maxZoom: 20,
       },
     );
     const darkTiles = L.tileLayer(
-      "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+      `https://basemaps.cartocdn.com/rastertiles/dark_all/{z}/{x}/{y}{r}.png?key={{ carto_api_key|urlencode }}`,
       {
-        attribution: "&copy; OpenStreetMap contributors",
-        subdomains: "abcd",
+        attribution: "&copy; OpenStreetMap contributors &copy; CARTO",
         maxZoom: 20,
       },
     );

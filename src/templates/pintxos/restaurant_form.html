@@ -207,7 +207,7 @@
 
                 initMap() {
                     this.map = L.map('restaurant-map').setView([this.form.latitude, this.form.longitude], 15);
-                    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+                    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png?key={{ carto_api_key|urlencode }}', {
                         attribution: '© OpenStreetMap © CARTO',
                         maxZoom: 19
                     }).addTo(this.map);

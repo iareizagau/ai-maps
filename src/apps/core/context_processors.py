@@ -39,4 +39,6 @@ def app_config(request):
     return {
         "current_app": current_app,
         "GOOGLE_ANALYTICS_ID": getattr(settings, "GOOGLE_ANALYTICS_ID", ""),
+        # CARTO raster basemaps watermark tiles ("API KEY REQUIRED") without ?key=.
+        "carto_api_key": getattr(settings, "CARTO_API_KEY", ""),
     }

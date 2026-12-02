@@ -226,8 +226,8 @@ function mubilInfraState(initial) {
 
       const isDark = document.documentElement.classList.contains('dark');
       const tileUrl = isDark
-        ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
-        : 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
+        ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png?key={{ carto_api_key|urlencode }}'
+        : 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png?key={{ carto_api_key|urlencode }}';
       L.tileLayer(tileUrl, {
         attribution: '© OpenStreetMap · © CARTO',
         subdomains: 'abcd',

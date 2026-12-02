@@ -208,7 +208,7 @@ function liveMap(initialPoints) {
             L.control.zoom({ position: 'topright' }).addTo(this.map);
 
             // CartoDB Voyager — limpio, sin API key, gratis para uso razonable
-            L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+            L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png?key={{ carto_api_key|urlencode }}', {
                 subdomains: 'abcd',
                 maxZoom: 19,
             }).addTo(this.map);

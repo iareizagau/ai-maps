@@ -1061,7 +1061,7 @@
             // ESRI Satellite World Imagery (used in sat view)
             (z, x, y) => `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`,
             // CartoDB Dark Matter (For Follow HUD)
-            (z, x, y) => `https://a.basemaps.cartocdn.com/rastertiles/dark_all/${z}/${x}/${y}.png`,
+            (z, x, y) => `https://a.basemaps.cartocdn.com/rastertiles/dark_all/${z}/${x}/${y}.png?key={{ carto_api_key|urlencode }}`,
             // Terrarium 3D DEM Terrain
             (z, x, y) => `https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${z}/${x}/${y}.png`
         ];
